@@ -2,6 +2,8 @@
 
 カードファイト!! ヴァンガードで、今の盤面からトリガーがどれくらい出るかを、実際に山札をめくる感覚で確かめるツールです。
 
+**公開 URL：<https://k-utuabu.github.io/trigger-check/>**（スマートフォンでも使えます）
+
 ![ダメージチェックの画面](docs/screenshots/damage-wide.jpg)
 
 ## できること
