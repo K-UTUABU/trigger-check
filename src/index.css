@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1020;
+  --color-panel: #171c33;
+  --color-ink: #e6eaf8;
+  --color-muted: #a3acc9;
+  --color-line: #4a5580;
+  --color-field: #242b4a;
+  --color-gold: #f5c542;
+  --color-danger: #ff8f8f;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .panel { border-radius: 0.75rem; background: var(--color-panel); padding: 1rem; }
+  .button { min-height: 3rem; border-radius: 0.5rem; padding: 0 1.25rem; font-weight: 700; cursor: pointer; }
+  .button:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+
+/* --- 山札とトリガーゾーン --- */
+.stage {
+  --card-w: 7.5rem;
+  --gap: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  perspective: 900px;
+}
+.zone-label { margin-top: 0.75rem; text-align: center; font-size: 0.875rem; color: var(--color-muted); }
+
+.deck, .trigger-zone { position: relative; width: var(--card-w); aspect-ratio: 59 / 86; }
+.trigger-zone { border: 2px dashed var(--color-line); border-radius: 0.6rem; }
+.deck .card-back { position: absolute; inset: 0; }
+.deck .card-back:nth-child(1) { translate: 6px 6px; }
+.deck .card-back:nth-child(2) { translate: 3px 3px; }
+
+/* 裏面は自作の図柄（公式のデザインは使わない） */
+.card-back {
+  border: 3px solid #8f9bd1;
+  border-radius: 0.6rem;
+  background:
+    radial-gradient(circle at center, var(--color-gold) 0 9%, transparent 10% 24%, #8f9bd1 25% 27%, transparent 28%),
+    repeating-linear-gradient(45deg, #2c3670 0 8px, #344084 8px 16px);
+}
+.card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 3px solid;
+  border-radius: 0.6rem;
+  font-weight: 700;
+}
+.is-trigger { border-color: #fff3c4; background: linear-gradient(160deg, #ffe28a, #e8a91c); color: #3a2600; box-shadow: 0 0 28px #f5c54299; }
+.is-blank { border-color: #8d97b5; background: linear-gradient(160deg, #4a5474, #2f3752); color: #e6eaf8; }
+
+/* 山札の上から持ち上げ、裏返しながらトリガーゾーンへ運ぶ */
+.flying-card {
+  position: absolute;
+  inset: -2px;
+  transform-style: preserve-3d;
+  animation: flip-over calc(var(--reveal-ms) * 0.75) calc(var(--reveal-ms) * 0.25) cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+.card-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.flying-card .card-back { transform: rotateY(180deg); }
+@keyframes flip-over {
+  from { transform: translateX(calc(-1 * (var(--card-w) + var(--gap)))) rotateY(-180deg); }
+  50% { transform: translateX(calc(-0.5 * (var(--card-w) + var(--gap)))) translateZ(90px) rotateY(-110deg); }
+  to { transform: none; }
+}
+
+/* 戻したカードを切り直す */
+.deck-shuffle .card-back:nth-child(1) { animation: shuffle calc(var(--reveal-ms) * 0.25) ease-in-out; }
+.deck-shuffle .card-back:nth-child(2) { animation: shuffle calc(var(--reveal-ms) * 0.25) ease-in-out reverse; }
+@keyframes shuffle {
+  50% { transform: translateX(-28%) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-card, .deck-shuffle .card-back { animation: none !important; }
+}
