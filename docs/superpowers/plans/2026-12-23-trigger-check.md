@@ -22,18 +22,18 @@
 ### Task 1: 計算と入力の検査
 **Files:** `src/calc/trigger.ts`、`src/calc/trigger.test.ts`
 **Produces:** `Board { deckSize, visibleTriggers }`、`parseCount(text): number | null`、`checkBoard(deckText, visibleText): { board: Board; errors: [] } | { board: null; errors: string[] }`、`remainingTriggers(board): number`、`theory(board): number`、`draw(board, random: () => number): boolean`、`formatRate(rate: number | null): string`
-- [ ] 失敗するテスト → 実装 → 通過 → コミット
+- [x] 失敗するテスト → 実装 → 通過 → コミット
 
 ### Task 2: 状態
 **Files:** `src/state/checkReducer.ts`、`src/state/checkReducer.test.ts`
 **Produces:** `CheckState { deckText, visibleText, trials, hits, card: { id, isTrigger, revealed } | null }`、アクション `setDeck / setVisible / flip(isTrigger) / reveal(id) / reset`
 - `flip` は、まだ表になっていないカードがあれば先に集計してから次をめくる。`reveal` は id が一致し未集計のときだけ集計する
-- [ ] 失敗するテスト → 実装 → 通過 → コミット
+- [x] 失敗するテスト → 実装 → 通過 → コミット
 
 ### Task 3: 画面
 **Files:** `src/ui/App.tsx`、`src/ui/CardStage.tsx`、`src/ui/ResultPanel.tsx`、`src/index.css`、`src/ui/App.test.tsx`
 - 0.75 秒後に `reveal`。「動きを減らす」設定では演出なしで即時
-- [ ] 失敗するテスト → 実装 → 通過 → 実ブラウザ（360px と広い画面）で確認 → コミット
+- [x] 失敗するテスト → 実装 → 通過 → 実ブラウザ（360px と広い画面）で確認 → コミット
 
 ### Task 4: README・CI・公開
-- [ ] README、スクリーンショット、GitHub Actions（check / deploy）
+- [x] README、スクリーンショット、GitHub Actions（check / deploy）
