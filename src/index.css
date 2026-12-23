@@ -20,7 +20,13 @@ body {
 @layer components {
   .panel { border-radius: 0.75rem; background: var(--color-panel); padding: 1rem; }
   .button { min-height: 3rem; border-radius: 0.5rem; padding: 0 1.25rem; font-weight: 700; cursor: pointer; }
-  .button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .choice {
+    display: flex; flex: 1; align-items: center; justify-content: center;
+    min-height: 2.75rem; border: 1px solid var(--color-line); border-radius: 0.5rem;
+    background: var(--color-field); font-weight: 700; cursor: pointer;
+  }
+  .choice:has(:checked) { border-color: var(--color-gold); background: var(--color-gold); color: var(--color-bg); }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 }
 
 :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
@@ -38,6 +44,9 @@ body {
 
 .deck, .trigger-zone { position: relative; width: var(--card-w); aspect-ratio: 59 / 86; }
 .trigger-zone { border: 2px dashed var(--color-line); border-radius: 0.6rem; }
+.deck { display: block; border-radius: 0.6rem; cursor: pointer; }
+.deck:disabled { opacity: 0.4; cursor: not-allowed; }
+.deck:not(:disabled):hover { filter: brightness(1.15); }
 .deck .card-back { position: absolute; inset: 0; }
 .deck .card-back:nth-child(1) { translate: 6px 6px; }
 .deck .card-back:nth-child(2) { translate: 3px 3px; }
@@ -60,8 +69,23 @@ body {
   border-radius: 0.6rem;
   font-weight: 700;
 }
-.is-trigger { border-color: #fff3c4; background: linear-gradient(160deg, #ffe28a, #e8a91c); color: #3a2600; box-shadow: 0 0 28px #f5c54299; }
-.is-blank { border-color: #8d97b5; background: linear-gradient(160deg, #4a5474, #2f3752); color: #e6eaf8; }
+.mini-card {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.75rem;
+  border: 2px solid;
+  border-radius: 0.3rem;
+  font-weight: 700;
+}
+/* 種類ごとの色。色だけに頼らず、文字の印も付ける */
+.kind-critical { border-color: #fff3c4; background: linear-gradient(160deg, #ffe28a, #e8a91c); color: #3a2600; }
+.kind-draw { border-color: #ffc9bd; background: linear-gradient(160deg, #d9482f, #a82411); color: #fff; }
+.kind-front { border-color: #ffc9ef; background: linear-gradient(160deg, #c43f9e, #8a2070); color: #fff; }
+.kind-heal { border-color: #c4f5d3; background: linear-gradient(160deg, #6fdc92, #28a457); color: #05270f; }
+.kind-over { border-color: #fff; background: linear-gradient(135deg, #ffb3b3, #ffe9a3, #b5f5c8, #a9d4ff, #e0b8ff); color: #1c1238; }
+.kind-blank { border-color: #8d97b5; background: linear-gradient(160deg, #4a5474, #2f3752); color: #e6eaf8; }
+.card-front:not(.kind-blank) { box-shadow: 0 0 28px #f5c54299; }
 
 /* 山札の上から持ち上げ、裏返しながらトリガーゾーンへ運ぶ */
 .flying-card {
