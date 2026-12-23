@@ -1,0 +1,18 @@
+# 依存・ビルド成果物
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+
+# 作業用の一時領域（コミットしない）
+.superpowers/
+
+# エディタ・OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# テストの実行で作られる出力
+.vitest/
